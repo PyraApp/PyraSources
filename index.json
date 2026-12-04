@@ -1,0 +1,385 @@
+{
+    "schemaVersion": 1,
+    "apiVersion": 2,
+    "sources": [
+        {
+            "id": "mangatek",
+            "name": "MangaTek",
+            "baseUrl": "https://mangatek.com",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://mangatek.com/Logo/logo-192x192.png"
+        },
+        {
+            "id": "mangaswat",
+            "name": "Swat Manga",
+            "baseUrl": "https://meshmanga.com",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "teamx",
+            "name": "Team X",
+            "baseUrl": "https://olympustaff.com",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "asurascans",
+            "name": "Asura Scans",
+            "baseUrl": "https://asurascans.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://asurascans.com/icons/apple-touch-icon.png"
+        },
+        {
+            "id": "rawkuma",
+            "name": "Rawkuma",
+            "baseUrl": "https://rawkuma.net",
+            "lang": [
+                "ja"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "dilar",
+            "name": "Dilar",
+            "baseUrl": "https://dilar.tube",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://dilar.tube/logo192.png"
+        },
+        {
+            "id": "cookmana",
+            "name": "Cookmana",
+            "baseUrl": "https://cookmana12.com",
+            "lang": [
+                "ko"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "dogemanga",
+            "name": "Doge Manga",
+            "baseUrl": "https://dogemanga.com",
+            "lang": [
+                "zh"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://dogemanga.com/logo-144x144.png"
+        },
+        {
+            "id": "kuaikan",
+            "name": "Kuaikan Comics",
+            "baseUrl": "https://www.kuaikanmanhua.com",
+            "lang": [
+                "zh"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "asmotoon",
+            "name": "AsmoToon",
+            "baseUrl": "https://asmotoon.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "lavascans",
+            "name": "Lava Scans",
+            "baseUrl": "https://lavascans.com",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://lavascans.com/wp-content/uploads/2024/09/2024-09-28-10-58-25-1727564305679-180x180.png"
+        },
+        {
+            "id": "athreascans",
+            "name": "Athrea Scans",
+            "baseUrl": "https://athreascans.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://athreascans.com/wp-content/uploads/ath-pwa/athreascans-192.png"
+        },
+        {
+            "id": "arenascans",
+            "name": "Arena Scans",
+            "baseUrl": "https://arenascan.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://arenascan.com/wp-content/uploads/2024/05/37353d5b-214e-4d1d-acef-265067ef0c8e_c03f4d14-ddbc-48ff-b7cb-b19366af81b4.png"
+        },
+        {
+            "id": "violetmanga",
+            "name": "Violet Scans",
+            "baseUrl": "https://violetmanga.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://violetmanga.com/wp-content/uploads/2024/11/2024-11-03-07-40-40-1730662840074-180x180.png"
+        },
+        {
+            "id": "en-thunderscans",
+            "name": "ThunderScans EN",
+            "baseUrl": "https://en-thunderscans.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://en-thunderscans.com/wp-content/uploads/2023/12/cropped-EN-TH-WEB-180x180.png"
+        },
+        {
+            "id": "kingodshojo",
+            "name": "King of Shojo",
+            "baseUrl": "https://kingofshojo.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "rokaricomics",
+            "name": "Rokari Comics",
+            "baseUrl": "https://rokaricomics.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://rokaricomics.com/wp-content/uploads/2025/06/cropped-Untitled_Artwork-2-180x180.png"
+        },
+        {
+            "id": "legionscans",
+            "name": "Legion Scans",
+            "baseUrl": "https://legionscans.com",
+            "lang": [
+                "es"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "bokugents",
+            "name": "Bokugen Translation",
+            "baseUrl": "https://bokugents.com",
+            "lang": [
+                "es"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "3asq",
+            "name": "Manga 3asq",
+            "baseUrl": "https://3asq.online",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://3asq.online/wp-content/uploads/2021/06/cropped-ICON-180x180.png"
+        },
+        {
+            "id": "mangalik",
+            "name": "MangaLik",
+            "baseUrl": "https://mangalik.net",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "hizomanga",
+            "name": "Hizo Manga",
+            "baseUrl": "https://hizomanga.net",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://hizomanga.net/wp-content/uploads/2021/04/cropped-logo_free-file-180x180.png"
+        },
+        {
+            "id": "begatranslation",
+            "name": "BegaTranslation",
+            "baseUrl": "https://begatranslation.com",
+            "lang": [
+                "es"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "ezmanga",
+            "name": "EzManga",
+            "baseUrl": "https://ezmanga.org",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "qimanga",
+            "name": "Qi Manga",
+            "baseUrl": "https://qimanga.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "azorafly",
+            "name": "Azora Manga",
+            "baseUrl": "https://azorafly.com",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://azorafly.com/apple-touch-icon.png"
+        },
+        {
+            "id": "vortexscans",
+            "name": "Vortex Scans",
+            "baseUrl": "https://vortexscans.org",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "hivetoons",
+            "name": "HiveToons",
+            "baseUrl": "https://hivetoons.org",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://hivetoons.org/apple-touch-icon.png"
+        },
+        {
+            "id": "kuramanga",
+            "name": "KuraManga",
+            "baseUrl": "https://kuramanga.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://kuramanga.com/apple-touch-icon.png"
+        },
+        {
+            "id": "lectorhub",
+            "name": "LectorHub",
+            "baseUrl": "https://lectorhub.j5z.xyz",
+            "lang": [
+                "es"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://lectorhub.j5z.xyz/assets/favicons/apple-touch-icon.png"
+        },
+        {
+            "id": "mhscans",
+            "name": "MHScans",
+            "baseUrl": "https://mhscans.com",
+            "lang": [
+                "es"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://mhscans.com/uploads/icons/apple-touch-icon.png?v=1794017779729"
+        },
+        {
+            "id": "mangarawjp",
+            "name": "MangaRawJP",
+            "baseUrl": "https://mangarawjp.net",
+            "lang": [
+                "ja"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://mangarawjp.net/images/favicon.jpg"
+        },
+        {
+            "id": "weloma",
+            "name": "WeLoMa",
+            "baseUrl": "https://weloma.net",
+            "lang": [
+                "ja"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "mangabats",
+            "name": "MangaBat",
+            "baseUrl": "https://www.mangabats.com",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://www.mangabats.com/images/favicon-bat.webp"
+        },
+        {
+            "id": "onma",
+            "name": "Onma",
+            "baseUrl": "https://onma.me",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "rocksmanga",
+            "name": "Rocks Manga",
+            "baseUrl": "https://rocksmanga.com",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "mangadex-ar",
+            "name": "MangaDex",
+            "baseUrl": "https://mangadex.org",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "mangadex-en",
+            "name": "MangaDex",
+            "baseUrl": "https://mangadex.org",
+            "lang": [
+                "en"
+            ],
+            "extensionId": "pyra-official"
+        },
+        {
+            "id": "mangadex-es",
+            "name": "MangaDex",
+            "baseUrl": "https://mangadex.org",
+            "lang": [
+                "es"
+            ],
+            "extensionId": "pyra-official"
+        }
+    ],
+    "extensions": [
+        {
+            "id": "pyra-official",
+            "versionCode": 1,
+            "downloadUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/releases/pyra-official-1.dex.zip",
+            "sha256": "e2aaa1ecb207177f3435b7d55db96c8a1460829c567aa25a0ee89b4914edacbe",
+            "factoryClass": "com.pyramanga.sources.PublisherSourceFactory"
+        }
+    ]
+}

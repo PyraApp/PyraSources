@@ -1,0 +1,6 @@
+{
+  "id": "pyra-official",
+  "versionCode": 1,
+  "apiVersion": 2,
+  "factoryClass": "com.pyramanga.sources.PublisherSourceFactory"
+}
