@@ -43,6 +43,6 @@
 
 ## Scheduled source verification
 
-GitHub Actions runs **Source health and repairs** every 12 hours and on manual dispatch. It checks each connector against the first catalogue work, the oldest and newest public chapters, every image in those chapters, and title search where available. The runner downloads and decodes full images, checks page counts against previous successful samples and stores a per-source JSON report in the run artifacts. A withheld preview or an HTTP refusal is recorded as an incomplete journey.
+GitHub Actions runs **Source health and repairs** every 12 hours and on manual dispatch. It checks each connector against a catalogue work with public chapters (checking up to four and recording works without public chapters), the oldest and newest public chapters, every image in those chapters, and title search where available. The runner downloads and decodes full images, checks page counts against previous successful samples and stores a per-source JSON report in the run artifacts. A withheld preview or an HTTP refusal is recorded as an incomplete journey.
 
 For a changed HTML reader, the runner tests known layouts against two public chapters, then rebuilds and publishes successful repairs with a content-addressed archive and the existing version number. Other failures remain visible in the workflow summary. The source update is available in Pyra after refreshing the catalogue.

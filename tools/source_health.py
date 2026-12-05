@@ -51,7 +51,10 @@ def main():
     try:
         for candidate in CANDIDATES:
             pending = {key for key, row in rows.items()
-                       if row["configurableLayout"] and row["stage"] == "pages" and row["kind"] in {"STRUCTURE_CHANGED", "PAGE_COUNT"}
+                       if row["configurableLayout"] and (
+                           row["stage"] == "pages" and row["kind"] in {"STRUCTURE_CHANGED", "PAGE_COUNT"}
+                           or row["stage"] == "images" and "HTTP 404" in row.get("error", "")
+                       )
                        and re.fullmatch(r"[a-z0-9_-]+", key) and accepted.get(key) != candidate}
             if not pending:
                 break

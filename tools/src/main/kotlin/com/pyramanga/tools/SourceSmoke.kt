@@ -46,18 +46,30 @@ private suspend fun probe(client: OkHttpClient, source: MangaSource): JsonObject
     var checked = 0
     var errorKind = ""
     val counts = mutableMapOf<String, Int>()
+    val unavailableWorks = mutableListOf<String>()
+    var workUrl = ""
+    var chapterUrl = ""
     val outcome = runCatching {
-        val work = source.browseManga(1, source.capabilities.defaultSortOrder).items.first()
-        stage = "details"
-        val details = source.getMangaDetails(work.url)
-        check(details.id == work.id) { "Work identity changed" }
-        stage = "chapters"
-        val chapters = source.getChapterList(details.url)
-        check(chapters.distinctBy { it.id }.size == chapters.size) { "Duplicate chapter IDs" }
-        val public = chapters.filterNot { it.isLocked }
-        check(public.isNotEmpty()) { "No public chapter" }
+        val catalogue = source.browseManga(1, source.capabilities.defaultSortOrder).items
+        check(catalogue.isNotEmpty()) { "Catalogue returned no works" }
+        val sample = catalogue.take(4).firstNotNullOfOrNull { work ->
+            workUrl = work.url
+            stage = "details"
+            val details = source.getMangaDetails(work.url)
+            check(details.id == work.id) { "Work identity changed" }
+            stage = "chapters"
+            val chapters = source.getChapterList(details.url)
+            check(chapters.distinctBy { it.id }.size == chapters.size) { "Duplicate chapter IDs" }
+            val public = chapters.filterNot { it.isLocked }
+            if (public.isEmpty()) {
+                unavailableWorks += work.url
+                null
+            } else details to public
+        } ?: error("No public chapters in the inspected works")
+        val (details, public) = sample
         for (chapter in listOf(public.last(), public.first()).distinctBy { it.id }) {
             chapterId = chapter.id
+            chapterUrl = chapter.url
             checked = 0
             stage = "pages"
             val pages = try {
@@ -95,7 +107,10 @@ private suspend fun probe(client: OkHttpClient, source: MangaSource): JsonObject
         put("stage", stage)
         put("kind", errorKind)
         put("configurableLayout", source.javaClass.simpleName == "HtmlCatalogueSource")
+        put("workUrl", workUrl)
+        put("worksWithoutPublicChapters", JsonArray(unavailableWorks.map(::JsonPrimitive)))
         put("chapter", chapterId)
+        put("chapterUrl", chapterUrl)
         put("verifiedImages", checked)
         put("chapters", buildJsonObject { counts.forEach { (id, count) -> put(id, count) } })
         if (failure != null) put("error", failure.message.orEmpty().take(350))

@@ -204,5 +204,6 @@ private fun ikenSeries(id: String, name: String, url: String, language: String) 
     chapterTitle = "span.font-semibold, span.font-medium, p.font-semibold",
     pages = "img[data-reader-page-image], .comic-images-wrapper figure img",
     next = "a[rel=next], a[aria-label='Next page']",
-    chapterLock = ".locked, [data-locked=true], [data-premium=true]", hasLockedChapters = true
+    // Azora also uses an unlabeled padlock over the thumbnail of paid releases.
+    chapterLock = ".locked, [data-locked=true], [data-premium=true], svg path[d^='M12 1.5a5.25']", hasLockedChapters = true
 )
