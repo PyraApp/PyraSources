@@ -77,7 +77,9 @@ internal open class HtmlCatalogueSource(
 
     override suspend fun searchManga(query: String, page: Int): Paginated<Manga> {
         require(page > 0)
-        val path = site.search?.invoke(page, encodeQueryParam(query)) ?: return Paginated(emptyList(), page, false)
+        // Violet displays typographic apostrophes, but its title index matches ASCII punctuation.
+        val searchTerm = if (id == "violetmanga") query.replace('’', '\'').replace('‘', '\'') else query
+        val path = site.search?.invoke(page, encodeQueryParam(searchTerm)) ?: return Paginated(emptyList(), page, false)
         return parseCatalogue(fetchDocument(path), page, searching = true)
     }
 
