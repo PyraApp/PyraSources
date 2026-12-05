@@ -84,6 +84,7 @@ internal open class HtmlCatalogueSource(
     private fun parseCatalogue(document: Document, page: Int, searching: Boolean): Paginated<Manga> {
         val selected = document.select(site.cards)
         val works = selected.mapNotNull { element ->
+            if (element.`is`(".page-item-detail.text") || element.selectFirst(".page-item-detail.text") != null) return@mapNotNull null
             val link = if (element.`is`("a[href]")) element else element.select("a[href]").firstOrNull { workKey(it.absUrl("href")) != null }
                 ?: return@mapNotNull null
             val url = link.absUrl("href")
@@ -139,6 +140,7 @@ internal open class HtmlCatalogueSource(
                     }
                     if (!more) break
                 }
+                if (page == 200) throw structureChanged("Chapter list exceeds the supported page limit")
             }
         }
         return documents.flatMap { it.select(site.chapters) }.mapNotNull { row ->
@@ -160,7 +162,7 @@ internal open class HtmlCatalogueSource(
     override suspend fun getChapterContent(chapterUrlOrId: String): ChapterContent {
         val url = verifiedUrl(chapterUrlOrId)?.toString() ?: throw structureChanged("Invalid chapter address")
         val document = fetchDocument(url)
-        val selected = document.select(site.pages)
+        val selected = document.select(verifiedReaderLayouts[id] ?: site.pages)
         val images = selected.map { element ->
             if (site.encodedImages) element.attr("data-img").decodeVisibleBase64().toHttpUrlOrNull()
                 ?.takeIf(HttpUrl::isHttps)?.toString().orEmpty()

@@ -37,6 +37,12 @@
 2. أضف المصدر إلى `PublisherSourceFactory.create` بالترتيب المطلوب، وأضف الشعار الرسمي إن توفر.
 3. غطِّ تفاصيل العمل والفصول والصفحات وترقيمها وأخطاء الاستجابة وحدود الوصول الفعلية بملفات اختبار.
 4. نفّذ `test` للتحقق من التغييرات. حافظ على `versionCode` الحالي حتى يطلب المستخدم رفعه صراحةً. تتطلب تغييرات API إصدار تطبيق متوافقًا.
-5. عند طلب نشر إصدار جديد صراحةً، حدّث `versionCode` ونفّذ `test publishSources` ثم انشر الفهرس وحزمة DEX المطابقة. يحمي البناء كل حزمة منشورة من تغيير محتواها تحت رقم الإصدار نفسه.
+5. عند طلب نشر إصدار جديد صراحةً، حدّث `versionCode` ونفّذ `test publishSources` ثم انشر الفهرس وحزمة DEX المطابقة. يحفظ البناء كل حزمة تحت عنوان يتضمن بصمة محتواها. يمكن نشر إصلاح متوافق وبقاء رقم الإصدار الحالي.
 
 جميع المصادر في حزمة `pyra-official` بالإصدار `1`. تستخدم الحزمة API 2، وتُسجّل بصمتها في [الفهرس](index.json).
+
+## Scheduled source verification
+
+GitHub Actions runs **Source health and repairs** every 12 hours and on manual dispatch. It checks each connector against the first catalogue work, the oldest and newest public chapters, every image in those chapters, and title search where available. The runner downloads and decodes full images, checks page counts against previous successful samples and stores a per-source JSON report in the run artifacts. A withheld preview or an HTTP refusal is recorded as an incomplete journey.
+
+For a changed HTML reader, the runner tests known layouts against two public chapters, then rebuilds and publishes successful repairs with a content-addressed archive and the existing version number. Other failures remain visible in the workflow summary. The source update is available in Pyra after refreshing the catalogue.

@@ -165,7 +165,7 @@ internal class MangaDexSource(client: OkHttpClient, private val language: String
 
     private suspend fun get(path: String, query: HttpUrl.Builder.() -> Unit = {}): JsonObject {
         val url = api.newBuilder().addPathSegments(path).apply(query).build()
-        val body = fetchText(url.toString(), mapOf("Accept" to "application/json"))
+        val body = fetchText(url.toString().replace("[", "%5B").replace("]", "%5D"), mapOf("Accept" to "application/json"))
         val root = runCatching { Json.parseToJsonElement(body) as? JsonObject }.getOrNull()
             ?: throw structureChanged("MangaDex did not return API data")
         if (root.str("result") != "ok") throw structureChanged("MangaDex rejected the request")

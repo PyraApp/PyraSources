@@ -160,6 +160,7 @@ tasks.register<JavaExec>("smokeSources") {
     dependsOn(compileSourceTools)
     classpath = files(sourceToolClasses, sourceJar.flatMap { it.archiveFile }, sdkJar.flatMap { it.archiveFile }, sourceLibraries)
     mainClass.set("com.pyramanga.tools.SourceSmokeKt")
+    args(providers.gradleProperty("sourceIds").orNull.orEmpty().split(",").filter(String::isNotBlank))
 }
 tasks.named<Test>("test") {
     dependsOn(compileSourceTests)
@@ -175,7 +176,7 @@ fun androidSdkDirectory(): File {
     return file(properties.getProperty("sdk.dir") ?: System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT")
         ?: error("Set ANDROID_HOME or sdk.dir in local.properties; Android Build Tools 36.0.0 is required."))
 }
-val dexZip = layout.projectDirectory.file("releases/$bundleId-$bundleVersion.dex.zip")
+val dexZip = layout.buildDirectory.file("payload/$bundleId-$bundleVersion.dex.zip").get()
 val dexSources by tasks.registering(JavaExec::class) {
     dependsOn(sourceJar, tasks.named("test"))
     inputs.files(sourceJar.flatMap { it.archiveFile }, sdkJar.flatMap { it.archiveFile }, sourceLibraries, "bundle.json")
@@ -225,26 +226,23 @@ val verifyPayload by tasks.registering {
             val entries = zip.entries().asSequence().toList()
             check(entries.size == 1 && entries.single().name == "classes.dex") { "Expected one source classes.dex and no APK or supporting app files." }
         }
-        // A published version is immutable. Updating parsers requires a new versioned URL.
-        val previous = ProcessBuilder("git", "show", "HEAD:releases/${dexZip.asFile.name}")
-            .directory(projectDir).redirectError(ProcessBuilder.Redirect.DISCARD).start()
-        val previousBytes = previous.inputStream.use { it.readBytes() }
-        if (previous.waitFor() == 0) {
-            check(previousBytes.contentEquals(dexZip.asFile.readBytes())) {
-                "This versioned extension already exists in Git and its bytes changed. Increase versionCode in bundle.json."
-            }
-        }
+
     }
 }
 val publishSources by tasks.registering {
     dependsOn(verifyPayload, generateSourceMetadata)
     inputs.files(dexZip, sourceMetadata)
     outputs.file("index.json")
+    outputs.dir("releases")
     doLast {
         val digest = MessageDigest.getInstance("SHA-256").digest(dexZip.asFile.readBytes()).joinToString("") { "%02x".format(it) }
+        val filename = "$bundleId-$bundleVersion-$digest.dex.zip"
+        val destination = file("releases/$filename")
+        if (destination.exists()) check(destination.readBytes().contentEquals(dexZip.asFile.readBytes()))
+        else dexZip.asFile.copyTo(destination)
         val index = linkedMapOf("schemaVersion" to 1, "apiVersion" to apiVersion, "sources" to JsonSlurper().parse(sourceMetadata.get().asFile), "extensions" to listOf(linkedMapOf(
             "id" to bundleId, "versionCode" to bundleVersion,
-            "downloadUrl" to "https://raw.githubusercontent.com/PyraApp/PyraSources/main/releases/${dexZip.asFile.name}",
+            "downloadUrl" to "https://raw.githubusercontent.com/PyraApp/PyraSources/main/releases/$filename",
             "sha256" to digest, "factoryClass" to metadata["factoryClass"].toString()
         )))
         file("index.json").writeText(JsonOutput.prettyPrint(JsonOutput.toJson(index)) + "\n")

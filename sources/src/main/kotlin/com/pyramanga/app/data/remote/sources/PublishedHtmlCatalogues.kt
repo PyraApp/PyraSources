@@ -180,7 +180,7 @@ private fun madara(
     search = { page, query -> "/${if (page > 1) "page/$page/" else ""}?s=$query&post_type=wp-manga" },
     cards = ".page-item-detail, .c-tabs-item__content, .bsx, .manga-item", chapters = "li.wp-manga-chapter a[href]",
     pages = ".reading-content .page-break img, .reading-content img.wp-manga-chapter-img",
-    sorts = listOf(LATEST, POPULAR), title = ".post-title h1, .post-title h3, h1", cover = ".summary_image img",
+    sorts = listOf(LATEST, POPULAR), title = ".post-title h1, .post-title h3, .manga-title h2, h1", cover = ".summary_image img",
     synopsis = ".description-summary .summary__content, .summary__content", hasLockedChapters = true,
     chapterDocument = if (ajaxChapters) { work, page -> "${work.trimEnd('/')}/ajax/chapters/?t=$page" } else null,
     chapterForm = if (ajaxChapters) { _ -> emptyMap() } else null,

@@ -1,75 +1,147 @@
 package com.pyramanga.tools
 
+import com.pyramanga.app.domain.model.Page
+import com.pyramanga.app.domain.source.MangaSource
 import com.pyramanga.app.domain.source.RenderedChapterSource
 import com.pyramanga.app.domain.source.SourceErrorKind
 import com.pyramanga.app.domain.source.SourceException
 import com.pyramanga.sources.PublisherSourceFactory
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.runBlocking
+import java.io.File
+import java.io.IOException
+import java.nio.file.Files
+import java.time.Duration
+import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.serialization.json.*
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import java.time.Duration
 
-/** Optional live verification, deliberately separate from deterministic CI fixture tests. */
+private val reportDir = File("build/health")
+private val python = System.getenv("HEALTH_PYTHON") ?: "python"
+
 fun main(args: Array<String>): Unit = runBlocking {
-    val client = OkHttpClient.Builder().callTimeout(Duration.ofSeconds(18)).addInterceptor { chain ->
-        chain.proceed(chain.request().newBuilder().header("User-Agent",
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36").build())
+    val client = OkHttpClient.Builder().callTimeout(Duration.ofSeconds(45)).addInterceptor { chain ->
+        chain.proceed(chain.request().newBuilder().header("User-Agent", "Pyra/1.0 (Android; public source availability check)").build())
     }.build()
-    val parallelism = Semaphore(6)
+    val parallelism = Semaphore(4)
     try {
-        PublisherSourceFactory().create(client).filter { args.isEmpty() || it.id in args }.map { source ->
-            async(Dispatchers.IO) {
-                parallelism.withPermit {
-                    val output = mutableListOf(source.id)
-                    runCatching {
-                        val catalogue = source.browseManga(1, source.capabilities.defaultSortOrder)
-                        check(catalogue.items.isNotEmpty()) { "empty catalogue" }
-                        output += "catalogue=${catalogue.items.size}"
-                        val work = catalogue.items.first()
-                        val details = source.getMangaDetails(work.url)
-                        check(work.id == details.id)
-                        output += "work=${details.id}"
-                        val chapters = source.getChapterList(details.url)
-                        output += "chapters=${chapters.size}"
-                        val chapter = chapters.lastOrNull { !it.isLocked } ?: error("no public chapter")
-                        val pages = try { source.getChapterContent(chapter.url) }
-                        catch (error: SourceException) {
-                            if (error.kind == SourceErrorKind.STRUCTURE_CHANGED &&
-                                (source as? RenderedChapterSource)?.renderedChapterRequest(chapter.url) != null)
-                                return@runCatching "reader needs Android WebView"
-                            throw error
-                        }
-                        check(pages.pages.isNotEmpty()) { "empty reader" }
-                        output += "pages=${pages.pages.size}"
-                        val image = pages.pages.first()
-                        val request = Request.Builder().url(image.imageUrl).apply {
-                            image.headers.forEach { (key, value) -> header(key, value) }
-                            header("Accept", "image/avif,image/webp,image/apng,image/*,*/*;q=0.8")
-                        }.build()
-                        client.newCall(request).execute().use {
-                            check(it.isSuccessful && it.header("Content-Type").orEmpty().startsWith("image/")) {
-                                "image HTTP ${it.code} ${it.header("Content-Type")}"
-                            }
-                        }
-                        output += "image=ok"
-                        if (source.capabilities.supportsSearch) {
-                            val search = source.searchManga(details.title, 1)
-                            check(search.items.isNotEmpty()) { "empty search" }
-                            output += "search=${search.items.size}"
-                        }
-                        "ok"
-                    }.onSuccess { output += it }.onFailure { output += "error=${it.message}" }
-                    println(output.joinToString(" "))
-                }
-            }
-        }.awaitAll()
+        val sources = PublisherSourceFactory().create(client).filter { args.isEmpty() || it.id in args }
+        require(sources.isNotEmpty() && sources.map { it.id }.containsAll(args.toList()))
+        reportDir.mkdirs()
+        val results = sources.map { source -> async(Dispatchers.IO) {
+            parallelism.withPermit { probe(client, source) }
+        } }.awaitAll()
+        File(reportDir, "report.json").writeText(JsonArray(results).toString())
+        check(results.all { it["status"]?.jsonPrimitive?.content == "ok" }) { "See build/health/report.json for incomplete source journeys" }
     } finally {
         client.dispatcher.executorService.shutdown()
         client.connectionPool.evictAll()
     }
+}
+
+private suspend fun probe(client: OkHttpClient, source: MangaSource): JsonObject {
+    var stage = "catalogue"
+    var chapterId = ""
+    var checked = 0
+    var errorKind = ""
+    val counts = mutableMapOf<String, Int>()
+    val outcome = runCatching {
+        val work = source.browseManga(1, source.capabilities.defaultSortOrder).items.first()
+        stage = "details"
+        val details = source.getMangaDetails(work.url)
+        check(details.id == work.id) { "Work identity changed" }
+        stage = "chapters"
+        val chapters = source.getChapterList(details.url)
+        check(chapters.distinctBy { it.id }.size == chapters.size) { "Duplicate chapter IDs" }
+        val public = chapters.filterNot { it.isLocked }
+        check(public.isNotEmpty()) { "No public chapter" }
+        for (chapter in listOf(public.last(), public.first()).distinctBy { it.id }) {
+            chapterId = chapter.id
+            checked = 0
+            stage = "pages"
+            val pages = try {
+                source.getChapterContent(chapter.url).also {
+                    check(it.withheldPageCount == 0) { "Publisher withheld ${it.withheldPageCount} pages" }
+                }.pages
+            } catch (failure: SourceException) {
+                if (failure.kind != SourceErrorKind.STRUCTURE_CHANGED) throw failure
+                val rendered = (source as? RenderedChapterSource)?.renderedChapterRequest(chapter.url) ?: throw failure
+                val result = helper("render", rendered.url, rendered.imageSelector)
+                Json.parseToJsonElement(result).jsonArray.mapIndexed { index, value ->
+                    Page(index, chapter.url, value.jsonPrimitive.content, source.imageRequestHeaders(chapter.url))
+                }
+            }
+            check(pages.isNotEmpty() && pages.indices.all { pages[it].index == it }) { "Invalid page sequence" }
+            check(pages.distinctBy { it.imageUrl }.size == pages.size) { "Repeated page URL" }
+            stage = "images"
+            for (page in pages) {
+                verifyImage(client, page)
+                checked++
+            }
+            counts[chapterId] = checked
+        }
+        if (source.capabilities.supportsSearch) {
+            stage = "search"
+            check(source.searchManga(details.title, 1).items.any { it.id == details.id }) { "Work missing from title search" }
+        }
+    }
+    val failure = outcome.exceptionOrNull()
+    if (failure is CancellationException) throw failure
+    if (failure is SourceException) errorKind = failure.kind.name
+    val report = buildJsonObject {
+        put("id", source.id)
+        put("status", if (failure == null) "ok" else "failed")
+        put("stage", stage)
+        put("kind", errorKind)
+        put("configurableLayout", source.javaClass.simpleName == "HtmlCatalogueSource")
+        put("chapter", chapterId)
+        put("verifiedImages", checked)
+        put("chapters", buildJsonObject { counts.forEach { (id, count) -> put(id, count) } })
+        if (failure != null) put("error", failure.message.orEmpty().take(350))
+    }
+    println("${source.id} ${report["status"]} $stage ($checked images)")
+    return report
+}
+
+private suspend fun verifyImage(client: OkHttpClient, page: Page) {
+    val request = Request.Builder().url(page.imageUrl).apply {
+        page.headers.forEach { (key, value) -> header(key, value) }
+        header("Accept", "image/avif,image/webp,image/apng,image/*,*/*;q=0.8")
+    }.build()
+    val file = Files.createTempFile("pyra-page-", ".image").toFile()
+    try {
+        for (attempt in 1..2) {
+            try {
+                client.newCall(request).execute().use { response ->
+                    check(response.isSuccessful) { "Page ${page.index + 1}: HTTP ${response.code}" }
+                    val max = 64L * 1024 * 1024
+                    check(response.body.contentLength() <= max)
+                    response.body.byteStream().use { input -> file.outputStream().use { out ->
+                        val buffer = ByteArray(32768)
+                        var written = 0L
+                        while (true) {
+                            val size = input.read(buffer)
+                            if (size < 0) break
+                            written += size
+                            check(written <= max) { "Page exceeds image size limit" }
+                            out.write(buffer, 0, size)
+                        }
+                    } }
+                }
+                break
+            } catch (error: IOException) {
+                if (attempt == 2) throw error
+                delay(1500)
+            }
+        }
+        helper("decode", file.absolutePath)
+    } finally { file.delete() }
+}
+
+private fun helper(vararg args: String): String {
+    val process = ProcessBuilder(listOf(python, "tools/health_media.py") + args).redirectErrorStream(true).start()
+    val output = process.inputStream.bufferedReader().use { it.readText() }
+    check(process.waitFor() == 0) { output.takeLast(350) }
+    return output.trim()
 }
