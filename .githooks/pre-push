@@ -1,0 +1,19 @@
+#!/bin/sh
+
+login=$(gh api --hostname github.com user --jq .login) || exit 1
+if [ "$login" != PyraApp ]; then
+    printf '%s\n' 'Push Pyra sources with the PyraApp GitHub account.' >&2
+    exit 1
+fi
+
+expected='PyraApp <364413184+PyraApp@users.noreply.github.com>'
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_sha" in *[!0]*) ;; *) continue ;; esac
+    identities=$(git log --format='%H%x09%an <%ae>%x09%cn <%ce>' "$local_sha^{commit}") || exit 1
+    if ! printf '%s\n' "$identities" | awk -F '\t' -v expected="$expected" '
+        $2 != expected || $3 != expected { print "Invalid PyraApp identity in commit " $1; failed = 1 }
+        END { exit failed }
+    ' >&2; then
+        exit 1
+    fi
+done

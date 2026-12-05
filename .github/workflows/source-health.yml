@@ -1,0 +1,87 @@
+name: Source health and repairs
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */12 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publisher-sources
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image decoders and public chapter renderer
+        run: |
+          python -m pip install Pillow==12.2.0 playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - uses: actions/cache/restore@v4
+        with:
+          path: build/health-baseline
+          key: source-counts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: source-counts-v1-
+      - name: Verify chapters and try known reader layouts
+        run: |
+          chmod +x gradlew
+          python tools/source_health.py
+      - name: Verify publisher logos
+        if: always()
+        run: python tools/logo_health.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-health
+          path: |
+            build/health/report.json
+            build/health/logos.json
+          if-no-files-found: warn
+      - uses: actions/cache/save@v4
+        with:
+          path: build/health-baseline
+          key: source-counts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Check for verified repairs
+        id: repairs
+        run: |
+          if ! git diff --quiet -- sources; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: android-actions/setup-android@v3
+        if: steps.repairs.outputs.found == 'true'
+        with:
+          packages: platform-tools
+      - name: Build verified repairs
+        id: package
+        if: steps.repairs.outputs.found == 'true'
+        run: |
+          sdkmanager 'build-tools;36.0.0' 'platforms;android-34'
+          ./gradlew test publishSources
+          git diff --binary -- sources > build/health/verified-reader-repairs.patch
+          bundle=$(jq -er '.extensions[0].downloadUrl | split("/") | last' index.json)
+          echo "bundle=releases/$bundle" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.repairs.outputs.found == 'true'
+        with:
+          name: verified-reader-repairs
+          path: |
+            build/health/verified-reader-repairs.patch
+            index.json
+            ${{ steps.package.outputs.bundle }}
+          if-no-files-found: error
+      - name: Report unresolved sources
+        run: python -c "import json, sys; sys.exit(any(r['status'] != 'ok' for r in json.load(open('build/health/report.json'))))"
