@@ -24,7 +24,17 @@ private val siteLogoPaths = mapOf(
     "lectorhub" to "/assets/favicons/apple-touch-icon.png",
     "mhscans" to "/uploads/icons/apple-touch-icon.png?v=1794017779729",
     "mangarawjp" to "/images/favicon.jpg",
-    "mangabats" to "/images/favicon-bat.webp"
+    "mangabats" to "/images/favicon-bat.webp",
+    "procomic" to "/favicon.svg",
+    "cookmana" to "/image/icon/48x48.svg",
+    "kingodshojo" to "/wp-content/uploads/2024/03/wewtwt.png",
+    "mangalik" to "/wp-content/mangalek.png",
+    "vortexscans" to "/favicon-32x32.png",
+    "onma" to "/uploads/favicon.png",
+    "rocksmanga" to "/favicon.ico",
+    "mangadex-ar" to "/pwa/icons/icon-180.png",
+    "mangadex-en" to "/pwa/icons/icon-180.png",
+    "mangadex-es" to "/pwa/icons/icon-180.png"
 )
 
 /** Build-only tool: descriptors come from the actual factory without fetching websites. */
@@ -41,7 +51,10 @@ fun main(args: Array<String>) {
             put("baseUrl", source.baseUrl)
             put("lang", JsonArray(source.lang.map(::JsonPrimitive)))
             put("extensionId", extensionId)
-            siteLogoPaths[source.id]?.let { path ->
+            val icon = File("logos/${source.id}.png")
+            if (icon.isFile) {
+                put("logoUrl", "https://raw.githubusercontent.com/PyraApp/PyraSources/main/${icon.invariantSeparatorsPath}")
+            } else siteLogoPaths[source.id]?.let { path ->
                 put("logoUrl", source.baseUrl.trimEnd('/') + path)
             }
         }

@@ -151,6 +151,7 @@ val sourceMetadata = layout.buildDirectory.file("sources/catalogue.json")
 val generateSourceMetadata by tasks.registering(JavaExec::class) {
     dependsOn(compileSourceTools)
     inputs.files(sourceJar.flatMap { it.archiveFile }, "bundle.json")
+    inputs.dir("logos")
     outputs.file(sourceMetadata)
     classpath = files(sourceToolClasses, sourceJar.flatMap { it.archiveFile }, sdkJar.flatMap { it.archiveFile }, sourceLibraries)
     mainClass.set("com.pyramanga.tools.SourceCatalogueMetadataKt")

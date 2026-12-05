@@ -5,6 +5,7 @@ import com.pyramanga.app.domain.source.SourceErrorKind
 import com.pyramanga.app.domain.source.SourceException
 import com.pyramanga.app.utils.CloudflareChallengeException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -20,6 +21,7 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import java.io.IOException
 import java.net.URLEncoder
+import javax.net.ssl.SSLException
 import java.time.OffsetDateTime
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -64,26 +66,54 @@ abstract class HttpMangaSource(
             }.build())
         }.build()
 
+        return try {
+            readResponse(request, onHeaders)
+        } catch (error: SourceTransportFailure) {
+            val failure = error.sourceError
+            val wait = when {
+                request.method != "GET" -> null
+                failure.kind == SourceErrorKind.NETWORK && failure.cause !is SSLException -> 350L
+                else -> error.retryDelay
+            } ?: throw failure
+            delay(wait)
+            try {
+                readResponse(request, onHeaders)
+            } catch (second: SourceTransportFailure) {
+                throw second.sourceError
+            }
+        }
+    }
+
+    private suspend fun readResponse(request: Request, onHeaders: (Headers) -> Unit): String {
+        val url = request.url.toString()
         val response = try {
             httpClient.newCall(request).await()
         } catch (e: CloudflareChallengeException) {
             throw SourceException(SourceErrorKind.PROTECTION, id, e.challengeUrl, cause = e)
         } catch (e: IOException) {
-            throw SourceException(SourceErrorKind.NETWORK, id, "${e.javaClass.simpleName}: ${e.message.orEmpty()} ($url)", cause = e)
+            throw SourceTransportFailure(SourceException(SourceErrorKind.NETWORK, id,
+                    "${e.javaClass.simpleName}: ${e.message.orEmpty()} ($url)", cause = e))
         }
 
         return withContext(Dispatchers.IO) {
             response.use { res ->
                 if (!res.isSuccessful) {
                     val kind = if (res.code == 404 || res.code == 410) SourceErrorKind.NOT_FOUND else SourceErrorKind.HTTP
-                    throw SourceException(kind, id, "HTTP ${res.code} ($url)", httpCode = res.code)
+                    val failure = SourceException(kind, id, "HTTP ${res.code} ($url)", httpCode = res.code)
+                    val retryAfter = res.header("Retry-After")
+                    val retryDelay = if (res.code in TRANSIENT_STATUS) {
+                        if (retryAfter == null) 350L else retryAfter.toLongOrNull()?.takeIf { it in 0..2 }?.times(1_000)
+                    } else null
+                    throw SourceTransportFailure(failure, retryDelay)
                 }
-                try {
-                    onHeaders(res.headers)
+                val text = try {
                     res.body.string()
                 } catch (e: IOException) {
-                    throw SourceException(SourceErrorKind.NETWORK, id, "${e.javaClass.simpleName}: ${e.message.orEmpty()} ($url)", cause = e)
+                    throw SourceTransportFailure(SourceException(SourceErrorKind.NETWORK, id,
+                        "${e.javaClass.simpleName}: ${e.message.orEmpty()} ($url)", cause = e))
                 }
+                onHeaders(res.headers)
+                text
             }
         }
     }
@@ -134,7 +164,10 @@ abstract class HttpMangaSource(
     protected fun encodeQueryParam(value: String): String =
         URLEncoder.encode(value.trim(), "UTF-8").replace("+", "%20")
 
+    private class SourceTransportFailure(val sourceError: SourceException, val retryDelay: Long? = null) : Exception(sourceError)
+
     companion object {
+        private val TRANSIENT_STATUS = setOf(408, 500, 502, 503, 504)
         private const val RECENT_PAGE_TTL_MS = 20_000L
 
         private val ARABIC_INDIC_DIGITS = mapOf(

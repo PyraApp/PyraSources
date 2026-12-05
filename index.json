@@ -19,7 +19,8 @@
             "lang": [
                 "ar"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/logos/mangaswat.png"
         },
         {
             "id": "teamx",
@@ -60,13 +61,24 @@
             "logoUrl": "https://dilar.tube/logo192.png"
         },
         {
+            "id": "procomic",
+            "name": "ProComic",
+            "baseUrl": "https://procomic.pro",
+            "lang": [
+                "ar"
+            ],
+            "extensionId": "pyra-official",
+            "logoUrl": "https://procomic.pro/favicon.svg"
+        },
+        {
             "id": "cookmana",
             "name": "Cookmana",
             "baseUrl": "https://cookmana12.com",
             "lang": [
                 "ko"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://cookmana12.com/image/icon/48x48.svg"
         },
         {
             "id": "dogemanga",
@@ -85,7 +97,8 @@
             "lang": [
                 "zh"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/logos/kuaikan.png"
         },
         {
             "id": "asmotoon",
@@ -153,7 +166,8 @@
             "lang": [
                 "en"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://kingofshojo.com/wp-content/uploads/2024/03/wewtwt.png"
         },
         {
             "id": "rokaricomics",
@@ -200,7 +214,8 @@
             "lang": [
                 "ar"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://mangalik.net/wp-content/mangalek.png"
         },
         {
             "id": "hizomanga",
@@ -219,7 +234,8 @@
             "lang": [
                 "es"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/logos/begatranslation.png"
         },
         {
             "id": "ezmanga",
@@ -237,7 +253,8 @@
             "lang": [
                 "en"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/logos/qimanga.png"
         },
         {
             "id": "azorafly",
@@ -256,7 +273,8 @@
             "lang": [
                 "en"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://vortexscans.org/favicon-32x32.png"
         },
         {
             "id": "hivetoons",
@@ -334,7 +352,8 @@
             "lang": [
                 "ar"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://onma.me/uploads/favicon.png"
         },
         {
             "id": "rocksmanga",
@@ -343,7 +362,8 @@
             "lang": [
                 "ar"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://rocksmanga.com/favicon.ico"
         },
         {
             "id": "mangadex-ar",
@@ -352,7 +372,8 @@
             "lang": [
                 "ar"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://mangadex.org/pwa/icons/icon-180.png"
         },
         {
             "id": "mangadex-en",
@@ -361,7 +382,8 @@
             "lang": [
                 "en"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://mangadex.org/pwa/icons/icon-180.png"
         },
         {
             "id": "mangadex-es",
@@ -370,15 +392,16 @@
             "lang": [
                 "es"
             ],
-            "extensionId": "pyra-official"
+            "extensionId": "pyra-official",
+            "logoUrl": "https://mangadex.org/pwa/icons/icon-180.png"
         }
     ],
     "extensions": [
         {
             "id": "pyra-official",
             "versionCode": 1,
-            "downloadUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/releases/pyra-official-1-fc2001c621c746a02af1677b3f379137eff69593984b4515fe578b3d82956f14.dex.zip",
-            "sha256": "fc2001c621c746a02af1677b3f379137eff69593984b4515fe578b3d82956f14",
+            "downloadUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/releases/pyra-official-1-6221f49568db4d05c4a7fac723272c0f451f85505c3f4e9404eae88cb91efc1b.dex.zip",
+            "sha256": "6221f49568db4d05c4a7fac723272c0f451f85505c3f4e9404eae88cb91efc1b",
             "factoryClass": "com.pyramanga.sources.PublisherSourceFactory"
         }
     ]
