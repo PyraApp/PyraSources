@@ -377,8 +377,8 @@
         {
             "id": "pyra-official",
             "versionCode": 1,
-            "downloadUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/releases/pyra-official-1-8ca48d5bd08c82356b04e7ed7af4f04cb03293976f6e8e87f69f689dc66477b8.dex.zip",
-            "sha256": "8ca48d5bd08c82356b04e7ed7af4f04cb03293976f6e8e87f69f689dc66477b8",
+            "downloadUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/releases/pyra-official-1-fc2001c621c746a02af1677b3f379137eff69593984b4515fe578b3d82956f14.dex.zip",
+            "sha256": "fc2001c621c746a02af1677b3f379137eff69593984b4515fe578b3d82956f14",
             "factoryClass": "com.pyramanga.sources.PublisherSourceFactory"
         }
     ]

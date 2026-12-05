@@ -162,6 +162,8 @@ internal open class HtmlCatalogueSource(
     override suspend fun getChapterContent(chapterUrlOrId: String): ChapterContent {
         val url = verifiedUrl(chapterUrlOrId)?.toString() ?: throw structureChanged("Invalid chapter address")
         val document = fetchDocument(url)
+        if (document.selectFirst(".lock-card .lock-status") != null)
+            throw SourceException(SourceErrorKind.LOCKED, id, "This chapter requires access on $name")
         val selected = document.select(verifiedReaderLayouts[id] ?: site.pages)
         val images = selected.map { element ->
             if (site.encodedImages) element.attr("data-img").decodeVisibleBase64().toHttpUrlOrNull()

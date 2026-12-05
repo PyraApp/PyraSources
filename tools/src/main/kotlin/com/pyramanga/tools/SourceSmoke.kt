@@ -79,7 +79,15 @@ private suspend fun probe(client: OkHttpClient, source: MangaSource): JsonObject
             } catch (failure: SourceException) {
                 if (failure.kind != SourceErrorKind.STRUCTURE_CHANGED) throw failure
                 val rendered = (source as? RenderedChapterSource)?.renderedChapterRequest(chapter.url) ?: throw failure
-                val result = helper("render", rendered.url, rendered.imageSelector)
+                val result = try {
+                    helper("render", rendered.url, rendered.imageSelector)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    throw SourceException(failure.kind, source.id,
+                        "Public renderer did not return images: ${error.message.orEmpty().lineSequence().lastOrNull { it.isNotBlank() }}",
+                        cause = error)
+                }
                 Json.parseToJsonElement(result).jsonArray.mapIndexed { index, value ->
                     Page(index, chapter.url, value.jsonPrimitive.content, source.imageRequestHeaders(chapter.url))
                 }
