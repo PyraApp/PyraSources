@@ -1,0 +1,10 @@
+#!/bin/sh
+
+expected='PyraApp <364413184+PyraApp@users.noreply.github.com>'
+for role in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+    identity=$(git var "$role") || exit 1
+    case "$identity" in
+        "$expected "*) ;;
+        *) printf '%s must use %s\n' "$role" "$expected" >&2; exit 1 ;;
+    esac
+done

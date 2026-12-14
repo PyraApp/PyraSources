@@ -1,0 +1,53 @@
+name: Build source package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'sources/**'
+      - 'sdk/**'
+      - 'tools/**'
+      - 'bundle.json'
+      - 'build.gradle.kts'
+      - 'gradle/**'
+      - '.github/workflows/publish-sources.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publisher-sources
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install source build tools
+        run: sdkmanager 'build-tools;36.0.0' 'platforms;android-34'
+      - name: Verify and build source extension
+        id: package
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon test publishSources
+          bundle=$(jq -er '.extensions[0].downloadUrl | split("/") | last' index.json)
+          echo "bundle=releases/$bundle" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-package
+          path: |
+            index.json
+            ${{ steps.package.outputs.bundle }}
+          if-no-files-found: error
