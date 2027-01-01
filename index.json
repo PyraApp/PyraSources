@@ -1,0 +1,961 @@
+{
+    "apiVersion": 3,
+    "packages": [
+        {
+            "id": "3asq",
+            "name": "Manga 3asq",
+            "kind": "manga",
+            "baseUrl": "https://3asq.online",
+            "logoUrl": "https://3asq.online/wp-content/uploads/2021/06/cropped-ICON-180x180.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "3asq",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/3asq/package.zip",
+            "sha256": "a81788ff683d81a5b0102cbd981296c43a554f9fb8b08f44e190af8ffbea7a7a",
+            "size": 2490,
+            "entry": "com.pyramanga.sources.s3asq.Entry"
+        },
+        {
+            "id": "azorafly",
+            "name": "Azora Manga",
+            "kind": "manga",
+            "baseUrl": "https://azorafly.com",
+            "logoUrl": "https://azorafly.com/apple-touch-icon.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "azorafly",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/azorafly/package.zip",
+            "sha256": "d3598c8436559feaff2a1e9072118b9ec769df25a9d8fb51ff66747391760890",
+            "size": 1902,
+            "entry": "com.pyramanga.sources.azorafly.Entry"
+        },
+        {
+            "id": "dilar",
+            "name": "Dilar",
+            "kind": "manga",
+            "baseUrl": "https://dilar.tube",
+            "logoUrl": "https://dilar.tube/logo192.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "dilar",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/dilar/package.zip",
+            "sha256": "d3e2f67598d73f4e233b9f637c6b85e7f01aab05002508d6de3be36d09fd8a35",
+            "size": 31610,
+            "entry": "com.pyramanga.sources.dilar.Entry"
+        },
+        {
+            "id": "hizomanga",
+            "name": "Hizo Manga",
+            "kind": "manga",
+            "baseUrl": "https://hizomanga.net",
+            "logoUrl": "https://hizomanga.net/wp-content/uploads/2021/04/cropped-logo_free-file-180x180.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "hizomanga",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/hizomanga/package.zip",
+            "sha256": "30272af4e4bbce3d6c619aea317f6c1c67246b0ba7654a7c88811fc87db991d3",
+            "size": 2522,
+            "entry": "com.pyramanga.sources.hizomanga.Entry"
+        },
+        {
+            "id": "lavascans",
+            "name": "Lava Scans",
+            "kind": "manga",
+            "baseUrl": "https://lavascans.com",
+            "logoUrl": "https://lavascans.com/wp-content/uploads/2024/09/2024-09-28-10-58-25-1727564305679-180x180.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "lavascans",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/lavascans/package.zip",
+            "sha256": "1dd7aee193c2384f47b872c763e75d143bc68221d54dff27a61eaf19f860e83f",
+            "size": 19342,
+            "entry": "com.pyramanga.sources.lavascans.Entry"
+        },
+        {
+            "id": "mangalik",
+            "name": "MangaLik",
+            "kind": "manga",
+            "baseUrl": "https://mangaleknet.com",
+            "logoUrl": "https://mangaleknet.com/wp-content/mangalek.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "mangalik",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/mangalik/package.zip",
+            "sha256": "9131224c763783d7b5813b9f6a5909257295765f69d2cf27b6056197427203a8",
+            "size": 2526,
+            "entry": "com.pyramanga.sources.mangalik.Entry"
+        },
+        {
+            "id": "mangaswat",
+            "name": "Swat Manga",
+            "kind": "manga",
+            "baseUrl": "https://meshmanga.com",
+            "logoUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/mangaswat/logo.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "mangaswat",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/mangaswat/package.zip",
+            "sha256": "13da373ba15000808e3eafa59bd18f877a6a39d86ab6cd035a8f8fe911e415c7",
+            "size": 28090,
+            "entry": "com.pyramanga.sources.mangaswat.Entry"
+        },
+        {
+            "id": "mangatek",
+            "name": "MangaTek",
+            "kind": "manga",
+            "baseUrl": "https://mangatek.com",
+            "logoUrl": "https://mangatek.com/Logo/logo-192x192.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "mangatek",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/mangatek/package.zip",
+            "sha256": "e29e8a1f429f76ce7be77a9c613f6cb5ea9df100941a42a660fb9009f90fb759",
+            "size": 29770,
+            "entry": "com.pyramanga.sources.mangatek.Entry"
+        },
+        {
+            "id": "onma",
+            "name": "Onma",
+            "kind": "manga",
+            "baseUrl": "https://onma.me",
+            "logoUrl": "https://onma.me/uploads/favicon.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "onma",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/onma/package.zip",
+            "sha256": "7f20ad520e47e2ec445666e3ee167c9ee81a805992899e7244d52466f54524cf",
+            "size": 10478,
+            "entry": "com.pyramanga.sources.onma.Entry"
+        },
+        {
+            "id": "rocksmanga",
+            "name": "Rocks Manga",
+            "kind": "manga",
+            "baseUrl": "https://rocksmanga.com",
+            "logoUrl": "https://rocksmanga.com/favicon.ico",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "rocksmanga",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/rocksmanga/package.zip",
+            "sha256": "ff0c012500a161cec62b3a1a989c289b3d8b130f82f2e6ae4c74fc900eba607d",
+            "size": 13090,
+            "entry": "com.pyramanga.sources.rocksmanga.Entry"
+        },
+        {
+            "id": "teamx",
+            "name": "Team X",
+            "kind": "manga",
+            "baseUrl": "https://olympustaff.com",
+            "logoUrl": null,
+            "version": 1,
+            "sources": [
+                {
+                    "id": "teamx",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ar%20Sources/teamx/package.zip",
+            "sha256": "ff6851ec706fcb72090798ccf3731796dca1da0969f4a274e302112583609fc4",
+            "size": 28734,
+            "entry": "com.pyramanga.sources.teamx.Entry"
+        },
+        {
+            "id": "arenascans",
+            "name": "Arena Scans",
+            "kind": "manga",
+            "baseUrl": "https://arenascan.com",
+            "logoUrl": "https://arenascan.com/wp-content/uploads/2024/05/37353d5b-214e-4d1d-acef-265067ef0c8e_c03f4d14-ddbc-48ff-b7cb-b19366af81b4.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "arenascans",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/arenascans/package.zip",
+            "sha256": "22eb6bfa655abe8fed196f82aecec43830224a2f3398d9a5d0882d2da7e1cb74",
+            "size": 4478,
+            "entry": "com.pyramanga.sources.arenascans.Entry"
+        },
+        {
+            "id": "asmotoon",
+            "name": "AsmoToon",
+            "kind": "manga",
+            "baseUrl": "https://asmotoon.com",
+            "logoUrl": null,
+            "version": 1,
+            "sources": [
+                {
+                    "id": "asmotoon",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/asmotoon/package.zip",
+            "sha256": "98a39e54d2fbedfa7694107090536444dc39872aee51d54b414225fe0ad68036",
+            "size": 22970,
+            "entry": "com.pyramanga.sources.asmotoon.Entry"
+        },
+        {
+            "id": "asurascans",
+            "name": "Asura Scans",
+            "kind": "manga",
+            "baseUrl": "https://asurascans.com",
+            "logoUrl": "https://asurascans.com/icons/apple-touch-icon.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "asurascans",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/asurascans/package.zip",
+            "sha256": "2aaa4b991eb737ce928db2cf86c98af4c00f208a2d2a528d9521c6db23ada939",
+            "size": 26478,
+            "entry": "com.pyramanga.sources.asurascans.Entry"
+        },
+        {
+            "id": "athreascans",
+            "name": "Athrea Scans",
+            "kind": "manga",
+            "baseUrl": "https://athreascans.com",
+            "logoUrl": "https://athreascans.com/wp-content/uploads/ath-pwa/athreascans-192.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "athreascans",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/athreascans/package.zip",
+            "sha256": "13cf8cc5fead0f152940deb25dd093c4f52e36fc5f91f8fe1e62400225a39cac",
+            "size": 2534,
+            "entry": "com.pyramanga.sources.athreascans.Entry"
+        },
+        {
+            "id": "en-thunderscans",
+            "name": "ThunderScans EN",
+            "kind": "manga",
+            "baseUrl": "https://en-thunderscans.com",
+            "logoUrl": "https://en-thunderscans.com/wp-content/uploads/2023/12/cropped-EN-TH-WEB-180x180.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "en-thunderscans",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/en-thunderscans/package.zip",
+            "sha256": "76e5422bf0b9713a81a4ad1e596ad0dac72d632d142d64abd7c41ddbb69682d1",
+            "size": 2562,
+            "entry": "com.pyramanga.sources.en_thunderscans.Entry"
+        },
+        {
+            "id": "ezmanga",
+            "name": "EzManga",
+            "kind": "manga",
+            "baseUrl": "https://ezmanga.org",
+            "logoUrl": null,
+            "version": 1,
+            "sources": [
+                {
+                    "id": "ezmanga",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/ezmanga/package.zip",
+            "sha256": "1b46cf6df64ce2fb97e6643833b1b03e126199095f9e40a1cf79befeffe1c3bf",
+            "size": 1918,
+            "entry": "com.pyramanga.sources.ezmanga.Entry"
+        },
+        {
+            "id": "hivetoons",
+            "name": "HiveToons",
+            "kind": "manga",
+            "baseUrl": "https://hivetoons.org",
+            "logoUrl": "https://hivetoons.org/apple-touch-icon.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "hivetoons",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/hivetoons/package.zip",
+            "sha256": "44b04377fb20cb320df806d87e54bb468cc91657a3046df7efc45c8f2e5ebbe4",
+            "size": 1902,
+            "entry": "com.pyramanga.sources.hivetoons.Entry"
+        },
+        {
+            "id": "kingodshojo",
+            "name": "King of Shojo",
+            "kind": "manga",
+            "baseUrl": "https://kingofshojo.com",
+            "logoUrl": "https://kingofshojo.com/wp-content/uploads/2024/03/wewtwt.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "kingodshojo",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/kingodshojo/package.zip",
+            "sha256": "fbe1c4c640fa4a57e3b438e7fcc14a926807be6ac813152d1f53d87b24715578",
+            "size": 2534,
+            "entry": "com.pyramanga.sources.kingodshojo.Entry"
+        },
+        {
+            "id": "kuramanga",
+            "name": "KuraManga",
+            "kind": "manga",
+            "baseUrl": "https://kuramanga.com",
+            "logoUrl": "https://kuramanga.com/apple-touch-icon.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "kuramanga",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/kuramanga/package.zip",
+            "sha256": "ee4de474394ad9d1990d7463e561cfe958f84420d28c16dd48b4327de40dfece",
+            "size": 10538,
+            "entry": "com.pyramanga.sources.kuramanga.Entry"
+        },
+        {
+            "id": "mangabats",
+            "name": "MangaBat",
+            "kind": "manga",
+            "baseUrl": "https://www.mangabats.com",
+            "logoUrl": "https://www.mangabats.com/images/favicon-bat.webp",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "mangabats",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/mangabats/package.zip",
+            "sha256": "fbbce24c78920b21a0d706dd1d3588061d6b9a2309fbfa0b5eea89d7e0deb100",
+            "size": 12026,
+            "entry": "com.pyramanga.sources.mangabats.Entry"
+        },
+        {
+            "id": "qimanga",
+            "name": "Qi Manga",
+            "kind": "manga",
+            "baseUrl": "https://qimanga.com",
+            "logoUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/qimanga/logo.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "qimanga",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/qimanga/package.zip",
+            "sha256": "e07a64dcc32317076cdd62f0d96496671abf6fe2897ca051b48b4854856e5715",
+            "size": 1918,
+            "entry": "com.pyramanga.sources.qimanga.Entry"
+        },
+        {
+            "id": "rokaricomics",
+            "name": "Rokari Comics",
+            "kind": "manga",
+            "baseUrl": "https://rokaricomics.com",
+            "logoUrl": "https://rokaricomics.com/wp-content/uploads/2025/06/cropped-Untitled_Artwork-2-180x180.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "rokaricomics",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/rokaricomics/package.zip",
+            "sha256": "e39e746abac32f1b48cc43607263f9d19d465344b1ab56467814300bb13f813e",
+            "size": 2650,
+            "entry": "com.pyramanga.sources.rokaricomics.Entry"
+        },
+        {
+            "id": "violetmanga",
+            "name": "Violet Scans",
+            "kind": "manga",
+            "baseUrl": "https://violetmanga.com",
+            "logoUrl": "https://violetmanga.com/wp-content/uploads/2024/11/2024-11-03-07-40-40-1730662840074-180x180.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "violetmanga",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/violetmanga/package.zip",
+            "sha256": "451aca20321ebd055f816495c72987891685d3c750e97464c863affd7a8a0f68",
+            "size": 2546,
+            "entry": "com.pyramanga.sources.violetmanga.Entry"
+        },
+        {
+            "id": "vortexscans",
+            "name": "Vortex Scans",
+            "kind": "manga",
+            "baseUrl": "https://vortexscans.org",
+            "logoUrl": "https://vortexscans.org/favicon-32x32.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "vortexscans",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/En%20Sources/vortexscans/package.zip",
+            "sha256": "eed5e7dddce8e2f47e6bf1cd933063470fde76117a61a726408fa44de42548ac",
+            "size": 1910,
+            "entry": "com.pyramanga.sources.vortexscans.Entry"
+        },
+        {
+            "id": "begatranslation",
+            "name": "BegaTranslation",
+            "kind": "manga",
+            "baseUrl": "https://begatranslation.com",
+            "logoUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Es%20Sources/begatranslation/logo.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "begatranslation",
+                    "lang": [
+                        "es"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Es%20Sources/begatranslation/package.zip",
+            "sha256": "1fb563001510f79e7287f34076d428b9aa57e1769e36195f912cf01fcb9ae5f4",
+            "size": 2550,
+            "entry": "com.pyramanga.sources.begatranslation.Entry"
+        },
+        {
+            "id": "bokugents",
+            "name": "Bokugen Translation",
+            "kind": "manga",
+            "baseUrl": "https://bokugents.com",
+            "logoUrl": null,
+            "version": 1,
+            "sources": [
+                {
+                    "id": "bokugents",
+                    "lang": [
+                        "es"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Es%20Sources/bokugents/package.zip",
+            "sha256": "791a70ea5987cee95a06f199a0b5bf2fa3922583ee652b0f75e5ba12c39c5475",
+            "size": 2530,
+            "entry": "com.pyramanga.sources.bokugents.Entry"
+        },
+        {
+            "id": "lectorhub",
+            "name": "LectorHub",
+            "kind": "manga",
+            "baseUrl": "https://lectorhub.j5z.xyz",
+            "logoUrl": "https://lectorhub.j5z.xyz/assets/favicons/apple-touch-icon.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "lectorhub",
+                    "lang": [
+                        "es"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Es%20Sources/lectorhub/package.zip",
+            "sha256": "f7bd2bf72342f078138c6e3d25626b70255b3f424bfccf3c3ad0a9a7ab12d708",
+            "size": 14718,
+            "entry": "com.pyramanga.sources.lectorhub.Entry"
+        },
+        {
+            "id": "legionscans",
+            "name": "Legion Scans",
+            "kind": "manga",
+            "baseUrl": "https://legionscans.com",
+            "logoUrl": null,
+            "version": 1,
+            "sources": [
+                {
+                    "id": "legionscans",
+                    "lang": [
+                        "es"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Es%20Sources/legionscans/package.zip",
+            "sha256": "bf167fc62a5c5fb093db2f0606d3d86b5c0e98a0c2431da4a81a662664854758",
+            "size": 2558,
+            "entry": "com.pyramanga.sources.legionscans.Entry"
+        },
+        {
+            "id": "mhscans",
+            "name": "MHScans",
+            "kind": "manga",
+            "baseUrl": "https://mhscans.com",
+            "logoUrl": "https://mhscans.com/uploads/icons/apple-touch-icon.png?v=1794017779729",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "mhscans",
+                    "lang": [
+                        "es"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Es%20Sources/mhscans/package.zip",
+            "sha256": "99dd24d7d46613e2e69027755c4c7b5d16225fe2addf31a46e9c829679c0f5b6",
+            "size": 5090,
+            "entry": "com.pyramanga.sources.mhscans.Entry"
+        },
+        {
+            "id": "mangarawjp",
+            "name": "MangaRawJP",
+            "kind": "manga",
+            "baseUrl": "https://mangarawjp.net",
+            "logoUrl": "https://mangarawjp.net/images/favicon.jpg",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "mangarawjp",
+                    "lang": [
+                        "ja"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ja%20Sources/mangarawjp/package.zip",
+            "sha256": "6ed1de66f62e52bf6ceff6f2bb741d2247306be8c97ee3a9fc03dbffae3eeab9",
+            "size": 4542,
+            "entry": "com.pyramanga.sources.mangarawjp.Entry"
+        },
+        {
+            "id": "rawkuma",
+            "name": "Rawkuma",
+            "kind": "manga",
+            "baseUrl": "https://rawkuma.net",
+            "logoUrl": null,
+            "version": 1,
+            "sources": [
+                {
+                    "id": "rawkuma",
+                    "lang": [
+                        "ja"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ja%20Sources/rawkuma/package.zip",
+            "sha256": "ca5c77a06545bcdad28f510f2662869abeb27dfe81add4e1169c64329c2f4612",
+            "size": 31198,
+            "entry": "com.pyramanga.sources.rawkuma.Entry"
+        },
+        {
+            "id": "weloma",
+            "name": "WeLoMa",
+            "kind": "manga",
+            "baseUrl": "https://weloma.net",
+            "logoUrl": null,
+            "version": 1,
+            "sources": [
+                {
+                    "id": "weloma",
+                    "lang": [
+                        "ja"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ja%20Sources/weloma/package.zip",
+            "sha256": "bb5416f8eaaa7379544c8b4f31cc33251d3261a3f6cdc0918e5f8f8b09cc1a4d",
+            "size": 4574,
+            "entry": "com.pyramanga.sources.weloma.Entry"
+        },
+        {
+            "id": "cookmana",
+            "name": "Cookmana",
+            "kind": "manga",
+            "baseUrl": "https://cookmana12.com",
+            "logoUrl": "https://cookmana12.com/image/icon/48x48.svg",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "cookmana",
+                    "lang": [
+                        "ko"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Ko%20Sources/cookmana/package.zip",
+            "sha256": "c56f3ce71fdae8ede0700d0b0eeee266507ddd91cc331e7c77dd69015b3a5913",
+            "size": 21334,
+            "entry": "com.pyramanga.sources.cookmana.Entry"
+        },
+        {
+            "id": "mangadex",
+            "name": "MangaDex",
+            "kind": "manga",
+            "baseUrl": "https://mangadex.org",
+            "logoUrl": "https://mangadex.org/pwa/icons/icon-180.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "mangadex-ar",
+                    "lang": [
+                        "ar"
+                    ]
+                },
+                {
+                    "id": "mangadex-en",
+                    "lang": [
+                        "en"
+                    ]
+                },
+                {
+                    "id": "mangadex-es",
+                    "lang": [
+                        "es"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Multi%20Sources/mangadex/package.zip",
+            "sha256": "f6c5b9e5110d6d3118e1c62f2e7072d0e3908ea964469261e64ac4741ed60bf5",
+            "size": 28742,
+            "entry": "com.pyramanga.sources.mangadex.Entry"
+        },
+        {
+            "id": "procomic",
+            "name": "ProComic",
+            "kind": "manga",
+            "baseUrl": "https://procomic.pro",
+            "logoUrl": "https://procomic.pro/favicon.svg",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "procomic",
+                    "lang": [
+                        "ar"
+                    ]
+                },
+                {
+                    "id": "procomic-en",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Multi%20Sources/procomic/package.zip",
+            "sha256": "eb2389af73025ad62e73d3010ab8c889aa88b6bf9decde8c1328e7ee723e44c9",
+            "size": 64002,
+            "entry": "com.pyramanga.sources.procomic.Entry"
+        },
+        {
+            "id": "dogemanga",
+            "name": "Doge Manga",
+            "kind": "manga",
+            "baseUrl": "https://dogemanga.com",
+            "logoUrl": "https://dogemanga.com/logo-144x144.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "dogemanga",
+                    "lang": [
+                        "zh"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Zh%20Sources/dogemanga/package.zip",
+            "sha256": "6739069f5e28f793c6f6dee43971d49773573e6f3ba78236ceca25aea004b42f",
+            "size": 21066,
+            "entry": "com.pyramanga.sources.dogemanga.Entry"
+        },
+        {
+            "id": "kuaikan",
+            "name": "Kuaikan Comics",
+            "kind": "manga",
+            "baseUrl": "https://www.kuaikanmanhua.com",
+            "logoUrl": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Zh%20Sources/kuaikan/logo.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "kuaikan",
+                    "lang": [
+                        "zh"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Manga%20Sources/Zh%20Sources/kuaikan/package.zip",
+            "sha256": "7cf9d3af227c88f868addd0f0e1eed720a518aa7eba221b79e9a796588e68bc7",
+            "size": 26934,
+            "entry": "com.pyramanga.sources.kuaikan.Entry"
+        },
+        {
+            "id": "anime3rb",
+            "name": "Anime3rb",
+            "kind": "anime",
+            "baseUrl": "https://anime3rb.com",
+            "logoUrl": "https://images.anime3rb.com/favicon/apple-touch-icon.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "anime3rb",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Anime%20Sources/Ar%20Sources/anime3rb/package.zip",
+            "sha256": "5f298f52fbfe0cffcf92f6627507863aa08b5c9da34fbe872d8ac1875dfd5bc2",
+            "size": 37030,
+            "entry": "com.pyramanga.sources.anime3rb.Entry"
+        },
+        {
+            "id": "witanime",
+            "name": "WitAnime",
+            "kind": "anime",
+            "baseUrl": "https://witanime.site",
+            "logoUrl": "https://witanime.site/apple-touch-icon.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "witanime",
+                    "lang": [
+                        "ar"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Anime%20Sources/Ar%20Sources/witanime/package.zip",
+            "sha256": "bce5f9011d119fbfc28f68925fbcf46a8e269970e18f1845335b9076f5f95ca6",
+            "size": 29018,
+            "entry": "com.pyramanga.sources.witanime.Entry"
+        },
+        {
+            "id": "animeonsen",
+            "name": "AnimeOnsen",
+            "kind": "anime",
+            "baseUrl": "https://www.animeonsen.xyz",
+            "logoUrl": "https://www.animeonsen.xyz/favicon.ico",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "animeonsen",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Anime%20Sources/En%20Sources/animeonsen/package.zip",
+            "sha256": "1ffab62efcfad7bb9f98e752e915e719a9b6998bafe9ff5c8c3ca11bb7a67a82",
+            "size": 23582,
+            "entry": "com.pyramanga.sources.animeonsen.Entry"
+        },
+        {
+            "id": "animex",
+            "name": "AnimeX",
+            "kind": "anime",
+            "baseUrl": "https://animex.one",
+            "logoUrl": "https://animex.one/misc/full-logo.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "animex",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Anime%20Sources/En%20Sources/animex/package.zip",
+            "sha256": "c8f0dcc83cc57e11e45c5835447caa12c78d3bb984e3c6ab4f4433f7cf1b62e3",
+            "size": 35154,
+            "entry": "com.pyramanga.sources.animex.Entry"
+        },
+        {
+            "id": "internet-archive",
+            "name": "Internet Archive",
+            "kind": "anime",
+            "baseUrl": "https://archive.org",
+            "logoUrl": "https://archive.org/images/glogo.jpg",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "internet-archive",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Anime%20Sources/En%20Sources/internet-archive/package.zip",
+            "sha256": "4c1c6dcb3035c2935cd21ce147f835d387c21ed94a163ae72be2734ae53740d5",
+            "size": 31442,
+            "entry": "com.pyramanga.sources.internet_archive.Entry"
+        },
+        {
+            "id": "royalroad",
+            "name": "Royal Road",
+            "kind": "novel",
+            "baseUrl": "https://www.royalroad.com",
+            "logoUrl": "https://www.royalroad.com/icons/apple-icon-180x180.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "royalroad",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Novel%20Sources/En%20Sources/royalroad/package.zip",
+            "sha256": "b13e303c0592b045b13555467a715ab56bb84e56b19c4e6c46000debf6782735",
+            "size": 19466,
+            "entry": "com.pyramanga.sources.royalroad.Entry"
+        },
+        {
+            "id": "syosetu",
+            "name": "\u5c0f\u8aac\u5bb6\u306b\u306a\u308d\u3046",
+            "kind": "novel",
+            "baseUrl": "https://ncode.syosetu.com",
+            "logoUrl": "https://static.syosetu.com/view/images/narou.ico",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "syosetu",
+                    "lang": [
+                        "ja"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Novel%20Sources/Ja%20Sources/syosetu/package.zip",
+            "sha256": "ff4febf5253801cb380fa670036adbdb817cab722bb014e8955b8e78c469ff1c",
+            "size": 22002,
+            "entry": "com.pyramanga.sources.syosetu.Entry"
+        },
+        {
+            "id": "wikisource",
+            "name": "Wikisource",
+            "kind": "novel",
+            "baseUrl": "https://ar.wikisource.org",
+            "logoUrl": "https://ar.wikisource.org/static/apple-touch/wikisource.png",
+            "version": 1,
+            "sources": [
+                {
+                    "id": "wikisource-ar",
+                    "lang": [
+                        "ar"
+                    ]
+                },
+                {
+                    "id": "wikisource-en",
+                    "lang": [
+                        "en"
+                    ]
+                }
+            ],
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Novel%20Sources/Multi%20Sources/wikisource/package.zip",
+            "sha256": "c124cc0939c1e757b8f8bb19f4fe037cc4c4781b8e0cef5203e32baf3b0a71a0",
+            "size": 27174,
+            "entry": "com.pyramanga.sources.wikisource.Entry"
+        }
+    ],
+    "plugins": [
+        {
+            "id": "studio",
+            "name": "Studio",
+            "version": 1,
+            "host": 1,
+            "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Plugins/studio/package.zip",
+            "sha256": "b98214cd0800ee9fbf6ef0d86a4cbdeefd94e5abba33414364c64a8d4c308288",
+            "size": 404406,
+            "entry": "com.pyramanga.studio.Entry"
+        }
+    ]
+}

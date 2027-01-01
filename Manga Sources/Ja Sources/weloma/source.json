@@ -1,0 +1,15 @@
+{
+  "id": "weloma",
+  "name": "WeLoMa",
+  "kind": "manga",
+  "baseUrl": "https://weloma.net",
+  "version": 1,
+  "sources": [
+    {
+      "id": "weloma",
+      "lang": [
+        "ja"
+      ]
+    }
+  ]
+}

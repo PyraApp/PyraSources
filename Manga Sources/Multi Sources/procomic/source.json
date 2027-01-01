@@ -1,0 +1,22 @@
+{
+  "id": "procomic",
+  "name": "ProComic",
+  "kind": "manga",
+  "baseUrl": "https://procomic.pro",
+  "version": 1,
+  "sources": [
+    {
+      "id": "procomic",
+      "lang": [
+        "ar"
+      ]
+    },
+    {
+      "id": "procomic-en",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://procomic.pro/favicon.svg"
+}

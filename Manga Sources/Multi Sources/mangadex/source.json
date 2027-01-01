@@ -1,0 +1,28 @@
+{
+  "id": "mangadex",
+  "name": "MangaDex",
+  "kind": "manga",
+  "baseUrl": "https://mangadex.org",
+  "version": 1,
+  "sources": [
+    {
+      "id": "mangadex-ar",
+      "lang": [
+        "ar"
+      ]
+    },
+    {
+      "id": "mangadex-en",
+      "lang": [
+        "en"
+      ]
+    },
+    {
+      "id": "mangadex-es",
+      "lang": [
+        "es"
+      ]
+    }
+  ],
+  "logoUrl": "https://mangadex.org/pwa/icons/icon-180.png"
+}

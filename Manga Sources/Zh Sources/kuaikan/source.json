@@ -1,0 +1,15 @@
+{
+  "id": "kuaikan",
+  "name": "Kuaikan Comics",
+  "kind": "manga",
+  "baseUrl": "https://www.kuaikanmanhua.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "kuaikan",
+      "lang": [
+        "zh"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "royalroad",
+  "name": "Royal Road",
+  "kind": "novel",
+  "baseUrl": "https://www.royalroad.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "royalroad",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://www.royalroad.com/icons/apple-icon-180x180.png"
+}

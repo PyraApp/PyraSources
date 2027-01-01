@@ -1,0 +1,16 @@
+{
+  "id": "rokaricomics",
+  "name": "Rokari Comics",
+  "kind": "manga",
+  "baseUrl": "https://rokaricomics.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "rokaricomics",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://rokaricomics.com/wp-content/uploads/2025/06/cropped-Untitled_Artwork-2-180x180.png"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "mangaswat",
+  "name": "Swat Manga",
+  "kind": "manga",
+  "baseUrl": "https://meshmanga.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "mangaswat",
+      "lang": [
+        "ar"
+      ]
+    }
+  ]
+}

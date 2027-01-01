@@ -1,0 +1,16 @@
+{
+  "id": "asurascans",
+  "name": "Asura Scans",
+  "kind": "manga",
+  "baseUrl": "https://asurascans.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "asurascans",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://asurascans.com/icons/apple-touch-icon.png"
+}

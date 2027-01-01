@@ -1,0 +1,16 @@
+{
+  "id": "arenascans",
+  "name": "Arena Scans",
+  "kind": "manga",
+  "baseUrl": "https://arenascan.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "arenascans",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://arenascan.com/wp-content/uploads/2024/05/37353d5b-214e-4d1d-acef-265067ef0c8e_c03f4d14-ddbc-48ff-b7cb-b19366af81b4.png"
+}

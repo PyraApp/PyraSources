@@ -1,0 +1,16 @@
+{
+  "id": "azorafly",
+  "name": "Azora Manga",
+  "kind": "manga",
+  "baseUrl": "https://azorafly.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "azorafly",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://azorafly.com/apple-touch-icon.png"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "teamx",
+  "name": "Team X",
+  "kind": "manga",
+  "baseUrl": "https://olympustaff.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "teamx",
+      "lang": [
+        "ar"
+      ]
+    }
+  ]
+}

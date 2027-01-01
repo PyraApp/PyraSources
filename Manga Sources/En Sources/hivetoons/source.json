@@ -1,0 +1,16 @@
+{
+  "id": "hivetoons",
+  "name": "HiveToons",
+  "kind": "manga",
+  "baseUrl": "https://hivetoons.org",
+  "version": 1,
+  "sources": [
+    {
+      "id": "hivetoons",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://hivetoons.org/apple-touch-icon.png"
+}

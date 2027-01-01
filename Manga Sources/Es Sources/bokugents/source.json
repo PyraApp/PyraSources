@@ -1,0 +1,15 @@
+{
+  "id": "bokugents",
+  "name": "Bokugen Translation",
+  "kind": "manga",
+  "baseUrl": "https://bokugents.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "bokugents",
+      "lang": [
+        "es"
+      ]
+    }
+  ]
+}

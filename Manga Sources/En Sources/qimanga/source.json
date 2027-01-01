@@ -1,0 +1,15 @@
+{
+  "id": "qimanga",
+  "name": "Qi Manga",
+  "kind": "manga",
+  "baseUrl": "https://qimanga.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "qimanga",
+      "lang": [
+        "en"
+      ]
+    }
+  ]
+}

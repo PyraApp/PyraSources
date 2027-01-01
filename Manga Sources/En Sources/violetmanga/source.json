@@ -1,0 +1,16 @@
+{
+  "id": "violetmanga",
+  "name": "Violet Scans",
+  "kind": "manga",
+  "baseUrl": "https://violetmanga.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "violetmanga",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://violetmanga.com/wp-content/uploads/2024/11/2024-11-03-07-40-40-1730662840074-180x180.png"
+}

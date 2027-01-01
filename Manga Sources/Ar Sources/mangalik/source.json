@@ -1,0 +1,16 @@
+{
+  "id": "mangalik",
+  "name": "MangaLik",
+  "kind": "manga",
+  "baseUrl": "https://mangaleknet.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "mangalik",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://mangaleknet.com/wp-content/mangalek.png"
+}

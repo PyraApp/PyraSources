@@ -1,0 +1,15 @@
+{
+  "id": "begatranslation",
+  "name": "BegaTranslation",
+  "kind": "manga",
+  "baseUrl": "https://begatranslation.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "begatranslation",
+      "lang": [
+        "es"
+      ]
+    }
+  ]
+}

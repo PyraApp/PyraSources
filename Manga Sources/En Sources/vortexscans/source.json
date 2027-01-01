@@ -1,0 +1,16 @@
+{
+  "id": "vortexscans",
+  "name": "Vortex Scans",
+  "kind": "manga",
+  "baseUrl": "https://vortexscans.org",
+  "version": 1,
+  "sources": [
+    {
+      "id": "vortexscans",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://vortexscans.org/favicon-32x32.png"
+}

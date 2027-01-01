@@ -1,0 +1,16 @@
+{
+  "id": "cookmana",
+  "name": "Cookmana",
+  "kind": "manga",
+  "baseUrl": "https://cookmana12.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "cookmana",
+      "lang": [
+        "ko"
+      ]
+    }
+  ],
+  "logoUrl": "https://cookmana12.com/image/icon/48x48.svg"
+}

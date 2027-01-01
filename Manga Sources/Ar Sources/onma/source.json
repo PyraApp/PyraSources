@@ -1,0 +1,16 @@
+{
+  "id": "onma",
+  "name": "Onma",
+  "kind": "manga",
+  "baseUrl": "https://onma.me",
+  "version": 1,
+  "sources": [
+    {
+      "id": "onma",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://onma.me/uploads/favicon.png"
+}

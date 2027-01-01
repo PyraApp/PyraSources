@@ -1,0 +1,16 @@
+{
+  "id": "syosetu",
+  "name": "小説家になろう",
+  "kind": "novel",
+  "baseUrl": "https://ncode.syosetu.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "syosetu",
+      "lang": [
+        "ja"
+      ]
+    }
+  ],
+  "logoUrl": "https://static.syosetu.com/view/images/narou.ico"
+}

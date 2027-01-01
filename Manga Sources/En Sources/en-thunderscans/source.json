@@ -1,0 +1,16 @@
+{
+  "id": "en-thunderscans",
+  "name": "ThunderScans EN",
+  "kind": "manga",
+  "baseUrl": "https://en-thunderscans.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "en-thunderscans",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://en-thunderscans.com/wp-content/uploads/2023/12/cropped-EN-TH-WEB-180x180.png"
+}

@@ -1,0 +1,10 @@
+{
+    "id": "studio",
+    "name": "Studio",
+    "version": 1,
+    "host": 1,
+    "url": "https://raw.githubusercontent.com/PyraApp/PyraSources/main/Plugins/studio/package.zip",
+    "sha256": "b98214cd0800ee9fbf6ef0d86a4cbdeefd94e5abba33414364c64a8d4c308288",
+    "size": 404406,
+    "entry": "com.pyramanga.studio.Entry"
+}

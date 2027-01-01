@@ -1,0 +1,16 @@
+{
+  "id": "witanime",
+  "name": "WitAnime",
+  "kind": "anime",
+  "baseUrl": "https://witanime.site",
+  "version": 1,
+  "sources": [
+    {
+      "id": "witanime",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://witanime.site/apple-touch-icon.png"
+}

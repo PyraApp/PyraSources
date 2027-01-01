@@ -1,0 +1,15 @@
+{
+  "id": "rawkuma",
+  "name": "Rawkuma",
+  "kind": "manga",
+  "baseUrl": "https://rawkuma.net",
+  "version": 1,
+  "sources": [
+    {
+      "id": "rawkuma",
+      "lang": [
+        "ja"
+      ]
+    }
+  ]
+}

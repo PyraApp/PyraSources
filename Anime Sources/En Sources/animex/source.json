@@ -1,0 +1,16 @@
+{
+  "id": "animex",
+  "name": "AnimeX",
+  "kind": "anime",
+  "baseUrl": "https://animex.one",
+  "version": 1,
+  "sources": [
+    {
+      "id": "animex",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://animex.one/misc/full-logo.png"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "athreascans",
+  "name": "Athrea Scans",
+  "kind": "manga",
+  "baseUrl": "https://athreascans.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "athreascans",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://athreascans.com/wp-content/uploads/ath-pwa/athreascans-192.png"
+}

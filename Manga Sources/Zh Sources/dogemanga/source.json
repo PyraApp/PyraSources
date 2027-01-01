@@ -1,0 +1,16 @@
+{
+  "id": "dogemanga",
+  "name": "Doge Manga",
+  "kind": "manga",
+  "baseUrl": "https://dogemanga.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "dogemanga",
+      "lang": [
+        "zh"
+      ]
+    }
+  ],
+  "logoUrl": "https://dogemanga.com/logo-144x144.png"
+}

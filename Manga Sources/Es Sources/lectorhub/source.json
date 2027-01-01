@@ -1,0 +1,16 @@
+{
+  "id": "lectorhub",
+  "name": "LectorHub",
+  "kind": "manga",
+  "baseUrl": "https://lectorhub.j5z.xyz",
+  "version": 1,
+  "sources": [
+    {
+      "id": "lectorhub",
+      "lang": [
+        "es"
+      ]
+    }
+  ],
+  "logoUrl": "https://lectorhub.j5z.xyz/assets/favicons/apple-touch-icon.png"
+}

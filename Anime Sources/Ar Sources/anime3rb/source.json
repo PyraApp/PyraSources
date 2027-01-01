@@ -1,0 +1,16 @@
+{
+  "id": "anime3rb",
+  "name": "Anime3rb",
+  "kind": "anime",
+  "baseUrl": "https://anime3rb.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "anime3rb",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://images.anime3rb.com/favicon/apple-touch-icon.png"
+}

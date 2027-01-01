@@ -1,0 +1,16 @@
+{
+  "id": "mangatek",
+  "name": "MangaTek",
+  "kind": "manga",
+  "baseUrl": "https://mangatek.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "mangatek",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://mangatek.com/Logo/logo-192x192.png"
+}

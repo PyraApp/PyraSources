@@ -1,0 +1,16 @@
+{
+  "id": "internet-archive",
+  "name": "Internet Archive",
+  "kind": "anime",
+  "baseUrl": "https://archive.org",
+  "version": 1,
+  "sources": [
+    {
+      "id": "internet-archive",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://archive.org/images/glogo.jpg"
+}

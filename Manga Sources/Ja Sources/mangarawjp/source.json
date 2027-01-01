@@ -1,0 +1,16 @@
+{
+  "id": "mangarawjp",
+  "name": "MangaRawJP",
+  "kind": "manga",
+  "baseUrl": "https://mangarawjp.net",
+  "version": 1,
+  "sources": [
+    {
+      "id": "mangarawjp",
+      "lang": [
+        "ja"
+      ]
+    }
+  ],
+  "logoUrl": "https://mangarawjp.net/images/favicon.jpg"
+}

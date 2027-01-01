@@ -1,0 +1,16 @@
+{
+  "id": "rocksmanga",
+  "name": "Rocks Manga",
+  "kind": "manga",
+  "baseUrl": "https://rocksmanga.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "rocksmanga",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://rocksmanga.com/favicon.ico"
+}

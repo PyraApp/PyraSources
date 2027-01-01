@@ -1,0 +1,16 @@
+{
+  "id": "lavascans",
+  "name": "Lava Scans",
+  "kind": "manga",
+  "baseUrl": "https://lavascans.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "lavascans",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://lavascans.com/wp-content/uploads/2024/09/2024-09-28-10-58-25-1727564305679-180x180.png"
+}

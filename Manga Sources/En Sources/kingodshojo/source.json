@@ -1,0 +1,16 @@
+{
+  "id": "kingodshojo",
+  "name": "King of Shojo",
+  "kind": "manga",
+  "baseUrl": "https://kingofshojo.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "kingodshojo",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://kingofshojo.com/wp-content/uploads/2024/03/wewtwt.png"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "animeonsen",
+  "name": "AnimeOnsen",
+  "kind": "anime",
+  "baseUrl": "https://www.animeonsen.xyz",
+  "version": 1,
+  "sources": [
+    {
+      "id": "animeonsen",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://www.animeonsen.xyz/favicon.ico"
+}

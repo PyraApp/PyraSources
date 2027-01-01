@@ -1,0 +1,16 @@
+{
+  "id": "mangabats",
+  "name": "MangaBat",
+  "kind": "manga",
+  "baseUrl": "https://www.mangabats.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "mangabats",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://www.mangabats.com/images/favicon-bat.webp"
+}

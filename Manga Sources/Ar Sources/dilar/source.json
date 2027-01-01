@@ -1,0 +1,16 @@
+{
+  "id": "dilar",
+  "name": "Dilar",
+  "kind": "manga",
+  "baseUrl": "https://dilar.tube",
+  "version": 1,
+  "sources": [
+    {
+      "id": "dilar",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://dilar.tube/logo192.png"
+}

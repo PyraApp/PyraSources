@@ -1,0 +1,22 @@
+{
+  "id": "wikisource",
+  "name": "Wikisource",
+  "kind": "novel",
+  "baseUrl": "https://ar.wikisource.org",
+  "version": 1,
+  "sources": [
+    {
+      "id": "wikisource-ar",
+      "lang": [
+        "ar"
+      ]
+    },
+    {
+      "id": "wikisource-en",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://ar.wikisource.org/static/apple-touch/wikisource.png"
+}

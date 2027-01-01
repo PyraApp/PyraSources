@@ -1,0 +1,15 @@
+{
+  "id": "legionscans",
+  "name": "Legion Scans",
+  "kind": "manga",
+  "baseUrl": "https://legionscans.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "legionscans",
+      "lang": [
+        "es"
+      ]
+    }
+  ]
+}

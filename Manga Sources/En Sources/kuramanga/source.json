@@ -1,0 +1,16 @@
+{
+  "id": "kuramanga",
+  "name": "KuraManga",
+  "kind": "manga",
+  "baseUrl": "https://kuramanga.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "kuramanga",
+      "lang": [
+        "en"
+      ]
+    }
+  ],
+  "logoUrl": "https://kuramanga.com/apple-touch-icon.png"
+}

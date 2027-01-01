@@ -1,0 +1,15 @@
+{
+  "id": "ezmanga",
+  "name": "EzManga",
+  "kind": "manga",
+  "baseUrl": "https://ezmanga.org",
+  "version": 1,
+  "sources": [
+    {
+      "id": "ezmanga",
+      "lang": [
+        "en"
+      ]
+    }
+  ]
+}

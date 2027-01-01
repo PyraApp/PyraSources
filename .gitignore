@@ -1,0 +1,5 @@
+tools/.gradle/
+tools/build/
+tools/local.properties
+*.log
+.idea/

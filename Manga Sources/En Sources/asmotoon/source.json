@@ -1,0 +1,15 @@
+{
+  "id": "asmotoon",
+  "name": "AsmoToon",
+  "kind": "manga",
+  "baseUrl": "https://asmotoon.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "asmotoon",
+      "lang": [
+        "en"
+      ]
+    }
+  ]
+}

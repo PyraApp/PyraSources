@@ -1,0 +1,16 @@
+{
+  "id": "mhscans",
+  "name": "MHScans",
+  "kind": "manga",
+  "baseUrl": "https://mhscans.com",
+  "version": 1,
+  "sources": [
+    {
+      "id": "mhscans",
+      "lang": [
+        "es"
+      ]
+    }
+  ],
+  "logoUrl": "https://mhscans.com/uploads/icons/apple-touch-icon.png?v=1794017779729"
+}

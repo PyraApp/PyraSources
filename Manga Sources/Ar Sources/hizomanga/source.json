@@ -1,0 +1,16 @@
+{
+  "id": "hizomanga",
+  "name": "Hizo Manga",
+  "kind": "manga",
+  "baseUrl": "https://hizomanga.net",
+  "version": 1,
+  "sources": [
+    {
+      "id": "hizomanga",
+      "lang": [
+        "ar"
+      ]
+    }
+  ],
+  "logoUrl": "https://hizomanga.net/wp-content/uploads/2021/04/cropped-logo_free-file-180x180.png"
+}
